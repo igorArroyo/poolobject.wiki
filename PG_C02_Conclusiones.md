@@ -9,7 +9,7 @@ Tras evaluar **SonarQube**, se concluye que es la herramienta ideal para este co
 * **Soporte de Lenguaje e Integración:** SonarQube soporta plenamente Java dentro de sus más de 30 lenguajes (**M1**) y ofrece una integración nativa con plataformas como GitHub (**M2**), lo que permite automatizar el análisis en cada *commit* o *Pull Request*.
 * **Profundidad del Análisis:** La herramienta no solo calcula métricas básicas, sino que cubre Bugs, Vulnerabilidades y Code Smells (**M4**), abordando pilares críticos como la Fiabilidad, Seguridad y Mantenibilidad (**M5**).
 * **Gestión a largo plazo:** El cálculo automatizado del tiempo para mitigar la Deuda Técnica (**M9**) es vital para proyectos Java que tienden a crecer en complejidad. Además, permite gestionar falsos positivos (**M10**), evitando el bloqueo de los desarrollos por reglas inflexibles.
-* **Viabilidad económica:** Al contar con una licencia Open Source en su versión Community (**M11**), permite su uso en entornos académicos y proyectos libres sin coste.
+* **Viabilidad económica:** Al contar con una licencia Open Source (LGPL) en su versión Community (**M11**), permite su uso en entornos académicos y proyectos libres sin coste.
 
 ## Análisis de Amenazas de las Métricas Propuestas
 Aunque el conjunto de las 11 métricas propuestas caracteriza muy bien las funcionalidades funcionales de la herramienta, basar la decisión *únicamente* en ellas presenta ciertas **amenazas a la validez** de la evaluación:
