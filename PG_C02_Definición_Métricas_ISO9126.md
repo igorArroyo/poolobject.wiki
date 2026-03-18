@@ -6,7 +6,7 @@ A continuación, se formaliza la definición de 11 medidas para caracterizar apl
 * **Nombre:** Número de lenguajes de programación soportados.
 * **Propósito:** Evaluar la versatilidad de la herramienta respecto a los lenguajes sobre los que trabaja.
 * **Método de aplicación:** Contabilizar los lenguajes soportados oficialmente en la documentación de la herramienta.
-* **Medición Fórmula:** X = Número total de lenguajes de programación soportados.
+* **Medición Fórmula:** X = Número total de lenguajes de programación soportados oficialmente.
 * **Interpretación:** A mayor valor de X (X >= 1), mayor capacidad multipropósito de la herramienta.
 * **Tipo de escala:** Absoluta.
 * **Tipo de medida:** Entero positivo.
