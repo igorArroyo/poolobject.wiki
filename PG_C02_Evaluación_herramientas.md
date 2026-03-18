@@ -11,7 +11,7 @@ A continuación, se presenta el caso de estudio de evaluación de calidad aplica
 | ID | Nombre de la Métrica | Valor Obtenido en SonarQube | Evidencia (Enlace a Documentación) |
 | :--- | :--- | :--- | :--- |
 | **M1** | Lenguajes de programación soportados | Más de 30 lenguajes (incluyendo Java, C#, JS, Python, C++). | [Ver lenguajes soportados](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/languages/overview/) |
-| **M2** | Integración con repositorios | Sí. Integración nativa total con GitHub, GitLab, Bitbucket y Azure DevOps. | [Ver integración ALM](https://docs.sonarsource.com/sonarqube/latest/project-administration/alm-integration/) |
+| **M2** | Integración con repositorios | Sí. Integración nativa total con GitHub, GitLab, Bitbucket y Azure DevOps. | [Ver integración ALM](https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/) |
 | **M3** | Modelo de acceso | Ambos. Instalable on-premise (SonarQube) y SaaS on-cloud (SonarCloud). | [Ver ediciones On-Premise y Cloud](https://www.sonarsource.com/products/) |
 | **M4** | Métricas de código calculadas | Calcula Bugs, Vulnerabilities, Security Hotspots, Code Smells, Coverage y Duplications. | [Ver métricas calculadas](https://docs.sonarsource.com/sonarqube/latest/user-guide/metric-definitions/) |
 | **M5** | Características de calidad abordadas | Evalúa Reliability (Bugs), Security (Vulnerabilities), y Maintainability (Code Smells). | [Ver pilares de calidad](https://docs.sonarsource.com/sonarqube/latest/user-guide/concepts/) |
