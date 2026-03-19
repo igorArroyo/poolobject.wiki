@@ -6,10 +6,6 @@ En esta sección se evalúa la herramienta seleccionada (**SonarQube / SonarClou
 A continuación, se presenta el caso de estudio de evaluación de calidad aplicado sobre el repositorio *poolobject*:
 * **Enlace al vídeo:** 
 
-## Tabla Resumen de Evaluación: SonarQube
-
-## Tabla Resumen de Evaluación: SonarQube
-
 ## Tabla Resumen de Evaluación
 
 | Características evaluadas | Codacy | Codebeat | Code Climate | SonarQube |
