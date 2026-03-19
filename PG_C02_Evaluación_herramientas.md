@@ -10,10 +10,10 @@ A continuación, se presenta el caso de estudio de evaluación de calidad aplica
 
 | Características evaluadas | Codacy | Codebeat | Code Climate | SonarQube |
 | :--- | :--- | :--- | :--- | :--- |
-| Lenguaje de programación sobre los que trabajan | | | | [>30](https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/overview/) |
+| Lenguaje de programación sobre los que trabajan | | | | [42](https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/overview/) |
 | Integración con repositorios de gestión de proyectos | | | | [Sí](https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/) |
 | Herramienta independiente o solo accesible desde servicio on cloud | | | | [Ambos](https://www.sonarsource.com/products/) |
-| Número de métricas de código que calcula | | | | [6](https://docs.sonarsource.com/sonarqube-server/user-guide/code-metrics/metrics-definition/) |
+| Número de métricas de código que calcula | | | | [120](https://docs.sonarsource.com/sonarqube-server/user-guide/code-metrics/metrics-definition/) |
 | Número de características | | | | [3](https://docs.sonarsource.com/sonarqube-server/user-guide/code-metrics/metrics-definition/) |
 | Configuración de reglas/issue/heurísticas de calidad | | | | [Sí](https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-profiles/introduction/) |
 | Exportación de resultados (cvs/html/xml) | | | | [JSON, PDF](https://docs.sonarsource.com/sonarqube-server/user-guide/viewing-reports/pdf-reports/) |
