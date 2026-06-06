@@ -1,4 +1,5 @@
 # Conclusiones intervalos de medidas y valores anómalos Vampirism
+Para la adquisición de los datos de este proyecto se ha utilizado la herramienta SourceMeter, la cual ha permitido extraer de forma automatizada las métricas de código fuente del repositorio. La experiencia con la herramienta demuestra que, aunque es muy precisa calculando métricas a nivel de método (como McCC) y clase, la exportación de los datos brutos a formato CSV ha requerido un procesamiento estadístico posterior en hoja de cálculo para poder obtener los cuartiles y la media ponderada que fundamentan este análisis
 
 ## Métricas de paquetes
 Estas métricas analizan los atributos de los paquetes a nivel general.
