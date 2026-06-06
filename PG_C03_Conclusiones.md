@@ -1,94 +1,58 @@
-#  Conclusiones intervalos de medidas y valores anómalos
+# Conclusiones intervalos de medidas y valores anómalos Vampirism
 
-Analizar los valores de las medidas (umbrales y anómalos)  desglosando por autor/tipo de entidad y por tipo de característica de la entidad de código (tamaño complejidad, herencia...) 
-
-##  Métricas de paquetes
+## Métricas de paquetes
 Estas métricas analizan los atributos de los paquetes a nivel general.
 
-NA (Número de atributos): Todos los participantes presentan un intervalo de 0-0, lo que indica que no se han detectado atributos a nivel de paquete.
+* **TLLOC (Tamaño del paquete):** Existe una disparidad enorme en el tamaño lógico, con un Q1 de 295 y un Q3 que se dispara hasta las 3274 líneas. Esto indica una modularización muy asimétrica, un patrón arquitectónico habitual en la creación de *mods*, donde ciertos paquetes actúan como repositorios masivos de registros de contenido (bloques, ítems, entidades) mientras que otros manejan lógicas muy reducidas y específicas.
 
-NCL (Número de clases): Hay cierta variabilidad, con valores que van desde 1 hasta 18.5. Alejandro destaca por tener un número máximo más alto (18.5), lo que sugiere una mayor modularización.
-
-NM (Número de métodos): Intervalos amplios, especialmente en el caso de Andrés (7.75-81.25), lo que puede indicar una mayor complejidad o un sistema con más funcionalidad.
-
-TLOC (Tamaño del paquete): Los valores varían bastante, desde 133344 hasta más de 2 millones, lo cual refleja grandes diferencias en el tamaño del código procesado. Mario y Sofía tienen los paquetes más grandes.
-
-##  Métricas de clases (Chidamber y Kemerer)
+## Métricas de clases (Chidamber y Kemerer)
 Estas métricas ayudan a evaluar el diseño orientado a objetos.
 
-WMC (Complejidad): Intervalos bajos en general. Andrés muestra el mayor rango (2-15), lo cual puede reflejar una mayor variedad en la complejidad de sus clases.
+* **WMC (Complejidad):** Se presenta un intervalo moderado, con valores de 3 a 15 métodos por clase, lo que refleja un diseño donde las responsabilidades están relativamente distribuidas.
+* **RFC y CBO:** Los valores son bajos en ambos casos (RFC de 3-12 y CBO de 1-6). Esto indica un bajo acoplamiento y una complejidad reducida en la interacción entre las distintas clases del *mod*. Además, no existe acoplamiento inverso aparente (CBOI de 0-0).
+* **LCOM5 (Falta de cohesión):** Muestra un intervalo muy bajo y controlado (1-3), lo que sugiere una buena cohesión interna y que las clases no aglutinan responsabilidades inconexas.
+* **DIT y NOC:** Los valores son mínimos (DIT 0-1 y NOC 0-0). Esto refleja una jerarquía de herencia prácticamente plana, sugiriendo que la arquitectura se apoya en inyecciones o implementaciones de la API de Minecraft en lugar de heredar profundamente.
 
-RFC, CBO: Valores bajos en todos los casos, indicando bajo acoplamiento y menor complejidad en la interacción entre clases.
-
-LCOM5 (Falta de cohesión): Muy bajo (0-2), lo que sugiere buena cohesión interna en las clases.
-
-DIT, NOC: Valores entre 0 y 2 como máximo, lo que refleja jerarquías de herencia poco profundas.
-
-TLOC (Tamaño): Mario y Sofía trabajan con clases significativamente más grandes que los demás.
-
-##  Tamaño por clases (Lorenz y Kidd)
+## Tamaño por clases (Lorenz y Kidd)
 Se analiza el tamaño estructural de las clases.
 
-NA (Número de atributos): Todos tienen 0-0, lo que concuerda con lo observado en paquetes.
+* **NA (Número de atributos/variables):** Presenta un intervalo de 0-0 en los cuartiles medidos, lo que indica un uso mínimo de variables de instancia públicas o globales a este nivel de abstracción.
+* **NM (Número de métodos):** El intervalo va de 3 a 13, respaldado por la división entre métodos públicos (NPM de 2-10) y locales (NLM de 2-8), indicando que el *mod* encapsula bien su lógica interna sin exponer demasiados métodos hacia afuera.
+* **TLLOC (Tamaño lógico de la clase):** Los valores varían de forma moderada, con un Q1 de 17 y un Q3 de 94. Las clases tienen un tamaño manejable y no se aprecian "clases dios" dentro de los cuartiles principales.
 
-NM (Número de métodos): Intervalos más amplios para Sofía (2-15), indicando que algunas clases pueden tener mayor funcionalidad.
-
-NOS (Número de sentencias): Los valores varían de forma moderada. Andrés tiene el rango más alto (2-39), lo que puede indicar clases más densas o con mayor lógica.
-
-TLOC: Mario y Sofía repiten con los valores más altos, reflejando clases más extensas.
-
-##  Métricas de métodos
+## Métricas de métodos
 Estas métricas reflejan la complejidad de los métodos individuales.
 
-McCC (Complejidad ciclomática): Sorprendentemente todos tienen 0-0, lo cual puede indicar que los métodos analizados están extremadamente simplificados o que no se ha detectado bien esta métrica.
+* **McCC (Complejidad ciclomática de McCabe):** Todos los cuartiles se sitúan en 1-1, lo cual es excelente. Indica que los métodos analizados son extremadamente simples, directos y carecen de ramificaciones lógicas complejas (if, switch, bucles anidados).
+* **TLLOC:** Un rango muy bajo, de apenas 3 a 10 líneas de código lógico por método. Esto se asocia directamente con la baja complejidad ciclomática, demostrando que cada método resuelve una tarea muy pequeña y atómica.
 
-TLOC: Mario y Sofía tienen los métodos más grandes por líneas de código, lo que puede asociarse a mayor complejidad o funcionalidad por método.
-
-
-
-#  Conclusión de general convergencia
-
+# Conclusión general de convergencia
 
 * **¿Convergen los estadísticos Q1 y Q3 en los diferentes proyectos seleccionados? ¿Ocurre lo mismo con la media aritmética y la mediana?**
 
-No necesariamente. Aunque los intervalos de Q1 y Q3 pueden mostrar cierta similitud en algunas métricas (como en CBO o DIT, que presentan rangos pequeños), en otras como NM (número de métodos) o TLOC (tamaño del código) hay una gran dispersión entre proyectos, lo que indica diferencias significativas en estructura y complejidad.
+Al evaluar el proyecto de forma individual, no comparamé con otros repositorios, pero puedo analizar la convergencia interna de sus métricas. Los estadísticos Q1 y Q3 no convergen en absoluto en métricas de alto nivel estructural. Por ejemplo, en el tamaño de los paquetes (TLLOC) hay una gran dispersión (de 295 a 3274 líneas), lo que indica diferencias significativas en la complejidad que maneja cada módulo del mod. 
 
-Con respecto a la media y la mediana, pueden diferir considerablemente cuando hay valores atípicos. Por ejemplo, si un proyecto tiene una clase o método mucho más grande que los demás, la media se verá más afectada que la mediana. Por tanto, la mediana suele ser más robusta en este tipo de análisis, especialmente cuando hay mucha variabilidad entre proyectos.
+Sin embargo, sí hay una convergencia absoluta a bajo nivel: tanto en la longitud de los métodos (3-10 líneas) como en su complejidad (1-1). Con la media y la mediana ocurre lo mismo: difieren considerablemente a nivel de paquetes debido a la presencia de módulos gigantes, pero convergen hacia valores robustos y consistentes dentro de la lógica de los métodos.
 
 * **¿Es posible la evaluación automatizada de un proyecto a través de valores estadísticos de sus métricas?**
 
-Sí, es posible una evaluación automatizada basada en métricas estadísticas, especialmente si se establecen umbrales o patrones típicos de calidad. Herramientas de análisis estático pueden recoger estas métricas automáticamente, y comparar los resultados con valores de referencia (como los percentiles) permite identificar proyectos con posibles problemas (clases muy grandes, alta complejidad, acoplamiento excesivo...).
+Sí, es perfectamente posible una evaluación automatizada basada en métricas estadísticas, especialmente al establecer umbrales a partir de estos cuartiles (Q1 y Q3). Herramientas de análisis estático pueden recoger estas métricas automáticamente para levantar alertas cuando una clase supera los valores esperados (por ejemplo, si una clase de Vampirism superase de pronto un CBO de 6 o un TLLOC de 100).
 
-Sin embargo, la evaluación automatizada debe complementarse con juicio humano, ya que métricas similares pueden tener significados distintos según el contexto del proyecto o del dominio.
+Sin embargo, esta evaluación debe complementarse siempre con el juicio humano. Un paquete gigante en este contexto no es necesariamente un "code smell", sino que puede ser simplemente un archivo de registro de texturas y *assets* propio de la estructura del juego.
 
 * **¿Los valores de las métricas pueden depender de los tipos de software?**
 
-Totalmente. El tipo de software (web, embebido, empresarial, móvil...) condiciona su arquitectura y, por tanto, sus métricas:
+Totalmente. El tipo de software condiciona su arquitectura y, por tanto, sus métricas. Vampirism es el ejemplo perfecto: al ser un *mod* que añade contenido a un motor preexistente, su herencia es casi nula (DIT 0-1) porque depende de implementar interfaces de la API de Minecraft. 
 
-Un software modular y extensible puede tener muchas clases pero con bajo acoplamiento.
-
-En cambio, un programa embebido puede concentrar mucha funcionalidad en pocas clases o métodos.
-
-Los frameworks también afectan: por ejemplo, usar Spring o Django puede implicar muchas anotaciones y estructuras predefinidas.
-
-Por tanto, no es adecuado aplicar los mismos umbrales a todo tipo de proyectos sin contextualizarlos.
+En cambio, si analizáramos un motor de videojuegos independiente, veríamos un acoplamiento masivo, o si evaluáramos un *framework* empresarial, encontraríamos árboles de herencia mucho más profundos. Por tanto, aplicar los mismos umbrales a un *mod* que a una aplicación web sin contextualizarlos resultaría en un análisis defectuoso.
 
 * **¿El proceso puede influir en la calidad del producto? ¿Crees que sería interesante añadir al estudio métricas de proceso? ¿Cuáles?**
 
-Sí, el proceso de desarrollo tiene un impacto directo en la calidad del software. Un proceso ágil con revisiones frecuentes, integración continua y pruebas automatizadas suele producir software más robusto y mantenible.
+Sí, el proceso de desarrollo tiene un impacto directo y decisivo en la calidad del software. Un proceso con revisiones frecuentes y una estructura clara de ramas suele producir código más modular, bajando de forma natural la complejidad de las clases (como se observa en los bajos niveles de WMC y McCC de este repositorio).
 
-Sería muy interesante incluir métricas de proceso como:
+Sería muy enriquecedor incluir métricas de proceso para entender cómo evoluciona el *mod* a lo largo del tiempo. Algunas métricas clave serían:
 
-Número de commits por desarrollador (actividad).
-
-Frecuencia de commits (flujo de trabajo).
-
-Número de issues abiertos/cerrados (gestión de tareas).
-
-Cobertura de tests automatizados.
-
-Tiempo medio de resolución de bugs.
-
-Historial de revisiones por archivo/clase (podría correlacionar con complejidad o deuda técnica).
-
-Estas métricas ayudarían a correlacionar la calidad del producto con el comportamiento del equipo de desarrollo.
+* **Frecuencia de commits y tamaño de los Pull Requests:** Para medir el flujo de trabajo del equipo de *modding*.
+* **Número de issues abiertos/cerrados:** Fundamental para evaluar la gestión de tareas frente a los reportes de la comunidad de jugadores.
+* **Churn de código (historial de revisiones por archivo):** Extremadamente útil para detectar qué clases fallan constantemente cuando el juego base se actualiza de versión.
+* **Tiempo medio de resolución de bugs.**
