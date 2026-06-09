@@ -4,7 +4,7 @@ En esta sección se evalúa la herramienta seleccionada (**SonarQube / SonarClou
 
 ## Vídeo Screencast (Caso de Estudio)
 A continuación, se presenta el caso de estudio de evaluación de calidad aplicado sobre el repositorio *poolobject*:
-* **Enlace al vídeo:** 
+* **Enlace al vídeo: https://universidaddeburgos-my.sharepoint.com/:v:/g/personal/iao1005_alu_ubu_es/IQAHl4H6ZBI2TbW8gaW6mQwEAdEjirYhTgyxhNT_ppEly70?email=clopezno%40ubu.es&e=lhvTOJ** 
 
 ## Tabla Resumen de Evaluación
 
